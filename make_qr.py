@@ -1,15 +1,10 @@
 import qrcode
-import socket
 
-# Automatically get your local IP
-hostname = socket.gethostname()
-local_ip = socket.gethostbyname(hostname)
+# Use your LIVE deployed site link
+url = "https://your-project-name.vercel.app"
 
-# Your project path on live server
-url = f"http://{local_ip}:5500/dhichkaun-main/"
+qr = qrcode.make(url)
+qr.save("site_qr.png")
 
-# Generate QR code
-img = qrcode.make(url)
-img.save("qr.png")
+print(f"✅ QR Code saved for {url}")
 
-print(f"✅ QR code saved as qr.png for {url}")
